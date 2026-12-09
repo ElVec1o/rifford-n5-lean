@@ -1,0 +1,4 @@
+'RiffordN5.riffordN_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN5.searchStatements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringAtInfinity.coveringAtInfinity_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringAtInfinity.coveringEffective_two' depends on axioms: [propext, Classical.choice, Quot.sound]

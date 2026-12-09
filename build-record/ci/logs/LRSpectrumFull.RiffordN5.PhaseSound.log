@@ -1,0 +1,1 @@
+LRSpectrumFull/RiffordN5/PhaseSound.lean:45:4: warning: exponent 287 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold

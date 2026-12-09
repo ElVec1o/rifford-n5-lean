@@ -1,0 +1,24 @@
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertL100.Corrupt.mutant.lean:18:166: error: Tactic `decide` proved that the proposition
+  ok P a0 s0
+      (bad
+        5288760444643163387380405112029890321730969730023919839436696253569922610437031884354023152862091881330509512328619258675201) =
+    true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertL100.Corrupt.mutant.lean:20:161: error: Tactic `decide` proved that the proposition
+  ok P a0 s0
+      (bad
+        5288760444643163387380405112029890321730969730023919839436696253569922610437031884354023152862091881330509512328619193139200) =
+    true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertL100.Corrupt.mutant.lean:22:161: error: Tactic `decide` proved that the proposition
+  ok P a0 s0
+      (bad
+        5288760444643163387380405112029890321730969730023919839436696253569922610437031884354023152862091881330509512328619193179200) =
+    true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertL100.Corrupt.mutant.lean:24:57: error: Tactic `decide` proved that the proposition
+  ok P a0 s0 (bad 0) = true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertL100.Corrupt.mutant.lean:26:79: error: Tactic `decide` proved that the proposition
+  ok P a0 s0 (List.take (t0.length - 1) t0) = true
+is false

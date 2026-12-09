@@ -1,0 +1,15 @@
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertSlab1.Corrupt.mutant.lean:19:126: error: Tactic `decide` proved that the proposition
+  ok P a0 s0 (bad 927595248207585433699709152366902708483497419178110499230169825555693436929) = true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertSlab1.Corrupt.mutant.lean:21:121: error: Tactic `decide` proved that the proposition
+  ok P a0 s0 (bad 927595248207585433699709152366902708483497419178110499230169825555627900928) = true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertSlab1.Corrupt.mutant.lean:23:121: error: Tactic `decide` proved that the proposition
+  ok P a0 s0 (bad 927595248207585433699709152366902708483497419178110499230169825555627940928) = true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertSlab1.Corrupt.mutant.lean:25:57: error: Tactic `decide` proved that the proposition
+  ok P a0 s0 (bad 0) = true
+is false
+/home/runner/work/rifford-n5-lean/rifford-n5-lean/out/neg/LRSpectrumFull.RiffordN5.CertSlab1.Corrupt.mutant.lean:27:79: error: [Error pretty printing: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information]

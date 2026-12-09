@@ -1,0 +1,8 @@
+LRSpectrumFull/RiffordN5/ZeroSound.lean:49:4: warning: exponent 287 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+LRSpectrumFull/RiffordN5/ZeroSound.lean:92:17: warning: This simp argument is unused:
+  div_div_eq_mul_div
+
+Hint: Omit it from the simp argument list.
+  simp [hρ0,̵ ̵d̵i̵v̵_̵d̵i̵v̵_̵e̵q̵_̵m̵u̵l̵_̵d̵i̵v̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

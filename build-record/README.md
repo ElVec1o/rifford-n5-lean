@@ -1,7 +1,7 @@
 # Record of the development-tree verification of 2026-12-09
 
 This is the record of a module-by-module run in the author's development tree (macOS, one Lean process at a time,
-Lean 4.30.0). It is **not** the record of a clean rebuild on GitHub Actions; that has not been done yet.
+Lean 4.30.0). The record of the clean rebuild on GitHub Actions (run 48360829743, passed) is in `ci/`.
 
 - `ledger.txt`: one line per module the driver compiled (4,383 lines: 4,380 modules of the closure and the 3 `Corrupt`
   controls), source **SHA-1**, seconds, peak resident bytes, time of day. Seven base modules and `CoveringAtInfinity` /

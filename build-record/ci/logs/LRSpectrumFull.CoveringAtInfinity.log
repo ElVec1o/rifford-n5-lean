@@ -1,0 +1,5 @@
+'CoveringAtInfinity.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringAtInfinity.coveringAtInfinity_of_riffordN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringAtInfinity.coveringAtInfinity_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringAtInfinity.riffordN_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringAtInfinity.coveringAtInfinity_two' depends on axioms: [propext, Classical.choice, Quot.sound]

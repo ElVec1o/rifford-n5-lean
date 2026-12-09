@@ -6,11 +6,24 @@ Not peer reviewed.
 ## Status (read this first)
 
 **Kernel-verified in the development tree on 2026-12-09 (module-by-module, one build per module, standard axioms
-only, ledger included). A full clean rebuild on GitHub Actions is in preparation and not yet done; this repository
-does not yet claim end-to-end reproducibility.**
+only, ledger included), and rebuilt from scratch on GitHub Actions on 2026-12-09.**
 
-The workflow in `.github/workflows/n5-clean-rebuild.yml` exists but has not been run. When it has been run, this
-section will be updated with the run link.
+- Run: <https://github.com/ElVec1o/rifford-n5-lean/actions/runs/48360829743> (workflow `n5-clean-rebuild`, mode `full`,
+  commit `cc26902`, dispatched 17:22:29Z, completed 19:17:51Z, wall time about 1 h 55 min). All 24 jobs succeeded
+  (base, 4 whole, 3 k, 13 data, 3 asm, final). Summed job wall time 9.84 h; summed module compile time (ledger) 8.25 h.
+- All 4,392 modules (4,387 of `RiffordN5/`, `CoveringAtInfinity`, `CoveringEffective`, three `Corrupt` controls) were
+  compiled in that run; the SHA-256 of all 4,392 sources was checked against the manifests before the build
+  (`OK: 4392 files match`), and the text scan found no `sorry`, `native_decide` or added axiom.
+- `Final` and the three `Corrupt` controls compiled. The negative controls passed: `NEG ok` for `CertL100.Corrupt`,
+  `CertSlab1.Corrupt` and `CertWA.Corrupt`, 5 mutated theorems each rejected by the kernel.
+- Axioms: `RiffordN5.riffordN_five` and `RiffordN5.searchStatements` (and the two `CoveringAtInfinity` theorems) depend
+  on `propext`, `Classical.choice`, `Quot.sound` only.
+- An earlier `pilot` run (48357267538) also passed. The CI records are in `build-record/ci/`.
+
+Limits of this claim: Mathlib was not rebuilt; it came from the official Mathlib cache (`lake exe cache get`) at the
+pinned revision, so Mathlib and the Lean toolchain are trusted as shipped. The CI compiled the archived verified
+sources (checked by hash against the manifests), not a regeneration from the certificate generator. Not verified:
+the certificate streams of the accompanying paper, the runner-form translation, N_6 (see below). Not peer reviewed.
 
 ## What is verified
 
@@ -49,9 +62,12 @@ outside Mathlib is imported).
 
 ## Deviations from a clean run (reported, not hidden)
 
-1. **Not one clean build.** The check was run in the development tree, `lake`-managed, one module per build, driven by a
-   serial script (`build-record/drive-excerpt.log`, `build-record/ledger.txt`). Mathlib was prebuilt. The
-   repository's own `lean/` project was not built end to end.
+1. **Two records, not one build.** The first check was run in the development tree, `lake`-managed, one module per build,
+   driven by a serial script (`build-record/drive-excerpt.log`, `build-record/ledger.txt`); Mathlib was prebuilt. The
+   clean rebuild on GitHub Actions (`build-record/ci/`) used the same archived sources, each file checked by SHA-256
+   against the manifest, compiled module by module with one `lean -o` call each (`scripts/ci/build.sh`), not by a
+   bare `lake build`. Mathlib came from the cache, not from source. The CI sources are the archived verified bytes, so
+   the 10 older-form A modules of deviation 3 are the same there as on the Mac.
 2. **Control incident (2026-12-09, 11:30).** The first negative control for `L100` ("constraint index changed, c+1")
    was accepted by the checker. Cause: the perturbed certificate was itself valid (two identical forms; independently
    evaluated by a separate Rust program). No invalid certificate was accepted. The controls were replaced by
@@ -71,8 +87,10 @@ outside Mathlib is imported).
    seven base modules `Asm, Check, CheckSound, Cluster, Multi, Rules, ZeroSound`, `CoveringAtInfinity` and
    `CoveringEffective` were built by `lake` outside the driver and have no ledger line. The statement-level driver was restarted at
    13:42 and skipped modules already in the ledger.
-5. **Oleans are not compared across machines.** A future CI run produces its own ledger (SHA-256 of source and olean);
-   that is a new record, not a bit comparison with the Mac run.
+5. **Oleans are not compared across machines.** The CI run produced its own ledger (`build-record/ci/ledger-all.tsv`,
+   SHA-256 of source and olean per module, 4,392 lines, x86_64 Linux). The Mac ledger is SHA-1 of sources only, with no
+   olean hashes, so the two ledgers are not comparable bit for bit; the source hashes agree through the manifest. Peak
+   memory differs by machine (CI `Final`: 10.5 GiB; Mac: 3.8 GiB).
 
 Run summary from the ledger: 9.09 h summed module time on one Lean process (Apple silicon), peak resident memory 6.3 GiB
 (`CertWE.A7`), the last module `Final` 200 s and 3.8 GiB. Driver wall time 9.6 h (11:28 to 21:02).
@@ -87,7 +105,7 @@ Run summary from the ledger: 9.09 h summed module time on one Lean process (Appl
 | `SOURCES_EXTRA.sha256` | SHA-256 of `CoveringAtInfinity`, `CoveringEffective` and the three `Corrupt` controls |
 | `scripts/ci/` | `extract_sources.py`, `plan.py` (shards), `build.sh`, `setup.sh`, `verify.py`, `neg.sh` |
 | `.github/workflows/n5-clean-rebuild.yml` | clean rebuild on GitHub Actions, `workflow_dispatch` only, modes `pilot` and `full` |
-| `build-record/` | ledger, excerpt of the driver log, axiom lines, `FULL.md` (working note of the run), negative-control logs |
+| `build-record/` | ledger, excerpt of the driver log, axiom lines, `FULL.md` (working note of the run), negative-control logs; `ci/` = records of the GitHub Actions run (see `build-record/ci/README.md`) |
 
 Unpacked, the sources are 2.5 GB (mostly generated hexadecimal data).
 
@@ -110,12 +128,12 @@ core. The one-module-at-a-time route is the one that was used (and is what `scri
 
 Locally this takes about 10 hours on one core (9.1 h of module time in the ledger) and about 4.3 GB of olean files.
 
-On GitHub Actions (after the repository exists): Actions, `n5-clean-rebuild`, Run workflow, mode `pilot` (base modules,
+On GitHub Actions: Actions, `n5-clean-rebuild`, Run workflow, mode `pilot` (base modules,
 `CoveringAtInfinity`/`CoveringEffective`, statement `L100` and its control; small) or `full` (21 statements in about 25
-shards, `Final`, controls, axioms; estimated 20 runner-hours and 4 to 6 hours wall time, an estimate, not a measurement).
+shards, `Final`, controls, axioms; measured in run 48360829743: about 9.8 runner-hours, 1 h 55 min wall).
 The workflow compiles every module and checks the SHA-256 of every source against the manifest before the build, then
 writes a ledger with SHA-256 of source and olean per module. Each `Corrupt` control must compile, and a mutant of it that
-claims acceptance must fail to compile. The workflow has not been run yet.
+claims acceptance must fail to compile. The `full` mode was run once (run 48360829743) and passed.
 
 ## Prior art and related work
 
