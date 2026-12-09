@@ -1,0 +1,10 @@
+{
+  "title": "Lean 4 verification of N_5 = 2 in Rifford's covering problem",
+  "upload_type": "software",
+  "description": "<p>Lean 4 sources and build record. The 21 chain-search statements are kernel-checked certificate trees against a verified checker, and the theorem riffordN 5 = 2 is proved from them in Lean 4 (Mathlib), using the axioms propext, Classical.choice and Quot.sound only. Verified module by module in the development tree on 9 December 2026; a full clean rebuild on GitHub Actions is in preparation and not yet done, so end-to-end reproducibility is not yet claimed. Not covered: the certificate streams of the accompanying paper, the translation to runner form, N_6. Related: Rifford, arXiv:2111.13688; our covering-at-infinity release (10.5281/zenodo.24953580) and seven-speeds release (10.5281/zenodo.24991827). Not peer reviewed. An AI system (Claude, Anthropic) produced the code, computations and text; the questions and research directions came from the author.</p>",
+  "creators": [{"name": "Bonfioli, Vico"}],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "access_right": "open",
+  "keywords": ["Rifford covering problem", "lonely runner conjecture", "formal verification", "Lean 4"]
+}

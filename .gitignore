@@ -1,0 +1,8 @@
+.lake/
+out/
+.DS_Store
+__pycache__/
+*.pyc
+# unpacked statement modules (from src-archives/); only the Corrupt controls are tracked
+lean/LRSpectrumFull/RiffordN5/Cert*/*.lean
+!lean/LRSpectrumFull/RiffordN5/Cert*/Corrupt.lean

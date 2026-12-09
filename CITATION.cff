@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Lean 4 verification of N_5 = 2 in Rifford's covering problem"
+abstract: >-
+  Lean 4 sources and build record: kernel-checked certificate trees for the 21 chain-search statements and the theorem
+  riffordN 5 = 2, with the standard axioms only. Verified in the development tree; a clean rebuild on GitHub Actions is
+  in preparation and not yet done. Not peer reviewed.
+authors:
+  - family-names: Bonfioli
+    given-names: Vico
+    alias: ElVec1o
+license: CC-BY-4.0
+version: 1.0.0

@@ -1,0 +1,268 @@
+# Clean rebuild of the N_5 = 2 verification: every module of the closure is compiled from the shipped sources in one run.
+# Only Mathlib and its dependencies come from `lake exe cache get`. No actions cache. Oleans pass between jobs as artifacts.
+# Triggered ONLY by hand (workflow_dispatch). It is never run on push or pull request.
+#   mode pilot: base modules + CoveringAtInfinity/Effective + statement L100 + its Corrupt control; axioms of CertL100.stmt.
+#   mode full : all 4,387 modules of RiffordN5, CoveringAtInfinity, CoveringEffective, three Corrupt controls; Final; axioms.
+# Layers: base <- whole-* and k-* <- d-* <- asm-* <- final (+ negative controls). See scripts/ci/plan.py.
+name: n5-clean-rebuild
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pilot (base + L100 + its control) or full (21 statements, sharded)"
+        type: choice
+        options: [pilot, full]
+        default: pilot
+permissions:
+  contents: read
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      whole: ${{ steps.plan.outputs.whole }}
+      k: ${{ steps.plan.outputs.k }}
+      data: ${{ steps.plan.outputs.data }}
+      asm: ${{ steps.plan.outputs.asm }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - id: plan
+        name: unpack all sources, check every file against the manifest, scan, plan
+        run: |
+          python3 scripts/ci/extract_sources.py --all          # SHA-256 of every file against SOURCES.sha256, before any build
+          python3 scripts/ci/verify.py scan                    # no sorry / native_decide / added axiom
+          python3 scripts/ci/plan.py check ${{ inputs.mode }}  # partition and layering of the shards
+          python3 scripts/ci/plan.py matrix ${{ inputs.mode }} | tee -a "$GITHUB_OUTPUT"
+          python3 scripts/ci/plan.py list out base
+      - run: scripts/ci/build.sh out/base.txt base
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-base
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-base
+          path: |
+            out/oleans-base.tar
+            out/ledger-base.tsv
+          overwrite: true
+
+  whole:                       # small statements, compiled completely (P, K, D, A, All) in one job
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.base.outputs.whole) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - run: |
+          tar -xf out/in/oleans-base.tar -C lean
+          python3 scripts/ci/extract_sources.py whole-${{ matrix.shard }}
+          python3 scripts/ci/plan.py list out whole-${{ matrix.shard }}
+          scripts/ci/build.sh out/whole-${{ matrix.shard }}.txt whole-${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-whole-${{ matrix.shard }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-whole-${{ matrix.shard }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
+
+  k:                           # P and all key modules K of a big statement (K modules import only P)
+    if: inputs.mode == 'full'
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        stmt: ${{ fromJSON(needs.base.outputs.k) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - run: |
+          tar -xf out/in/oleans-base.tar -C lean
+          python3 scripts/ci/extract_sources.py k-${{ matrix.stmt }}
+          python3 scripts/ci/plan.py list out k-${{ matrix.stmt }}
+          scripts/ci/build.sh out/k-${{ matrix.stmt }}.txt k-${{ matrix.stmt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-k-${{ matrix.stmt }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-k-${{ matrix.stmt }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
+
+  data:                        # data modules D of the big statements, in ranges of assembly groups
+    if: inputs.mode == 'full'
+    needs: [base, k]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: ${{ fromJSON(needs.base.outputs.data) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-k-${{ matrix.shard.stmt }}
+          path: out/in
+      - run: |
+          for t in out/in/oleans-*.tar; do tar -xf "$t" -C lean; rm "$t"; done
+          python3 scripts/ci/extract_sources.py d-${{ matrix.shard.id }}
+          python3 scripts/ci/plan.py list out d-${{ matrix.shard.id }}
+          scripts/ci/build.sh out/d-${{ matrix.shard.id }}.txt d-${{ matrix.shard.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-d-${{ matrix.shard.id }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-d-${{ matrix.shard.id }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
+
+  asm:                         # assembly chain A0..An and All of a big statement; needs all its data oleans
+    if: inputs.mode == 'full'
+    needs: [base, k, data]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        stmt: ${{ fromJSON(needs.base.outputs.asm) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-k-${{ matrix.stmt }}
+          path: out/in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: oleans-d-${{ matrix.stmt }}-*
+          merge-multiple: true
+          path: out/in
+      - run: |
+          for t in out/in/oleans-*.tar; do tar -xf "$t" -C lean; rm "$t"; done
+          python3 scripts/ci/extract_sources.py asm-${{ matrix.stmt }}
+          python3 scripts/ci/plan.py list out asm-${{ matrix.stmt }}
+          scripts/ci/build.sh out/asm-${{ matrix.stmt }}.txt asm-${{ matrix.stmt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-asm-${{ matrix.stmt }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-asm-${{ matrix.stmt }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
+
+  final:                       # Final (full mode), negative controls, ledger check, axioms
+    if: ${{ !cancelled() && !failure() }}
+    needs: [base, whole, k, data, asm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: oleans-*
+          merge-multiple: true
+          path: out/in
+      - name: unpack oleans, compile Final (full mode) and the Corrupt controls
+        run: |
+          for t in out/in/oleans-*.tar; do tar -xf "$t" -C lean; rm "$t"; done
+          python3 scripts/ci/extract_sources.py --verify-only      # the plain files of the git tree against the manifest
+          if [ "${{ inputs.mode }}" = full ]; then
+            python3 scripts/ci/plan.py list out final
+            scripts/ci/build.sh out/final.txt final
+            cp out/ledger-final.tsv out/in/
+          fi
+          python3 scripts/ci/plan.py list out neg ${{ inputs.mode }}
+          scripts/ci/build.sh out/neg.txt neg                      # the controls must COMPILE: they prove the checker rejects corrupted certificates
+          cp out/ledger-neg.tsv out/in/
+          scripts/ci/neg.sh out/neg.txt                            # mutants claiming acceptance must FAIL to compile
+      - name: every module was compiled in this run
+        run: python3 scripts/ci/verify.py ledger out/in ${{ inputs.mode }}
+      - name: axioms
+        run: |
+          if [ "${{ inputs.mode }}" = full ]; then
+            {
+              echo "import LRSpectrumFull.RiffordN5.Final"
+              for t in RiffordN5.riffordN_five RiffordN5.searchStatements CoveringAtInfinity.coveringAtInfinity_two CoveringAtInfinity.coveringEffective_two; do
+                echo "#print axioms $t"
+              done
+            } > out/Axioms.lean
+          else
+            { echo "import LRSpectrumFull.RiffordN5.CertL100.All"; echo "#print axioms RiffordN5.CertL100.stmt"; } > out/Axioms.lean
+          fi
+          cd lean
+          LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)" "$(lake env which lean)" ../out/Axioms.lean | tee ../out/axioms.txt
+          python3 ../scripts/ci/verify.py axioms ../out/axioms.txt ${{ inputs.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            out/ledger-all.tsv
+            out/axioms.txt
+            out/logs
+          overwrite: true

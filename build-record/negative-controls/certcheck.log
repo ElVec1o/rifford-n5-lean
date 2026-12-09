@@ -1,0 +1,30 @@
+CERTCHECK L100 chunk 0: stack 32 forms of 9 coords; certificate (index, multiplier) [(1, 90), (4, 62), (17, 45), (20, 45), (24, 31), (27, 31), (29, 1), (31, 8)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [0, 0, 0, 0, 0, 0, 0, 0, 0]; VALID; forms 1 and 2 identical: true
+  multiplier+1000 combination [1000, -1000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-90, 180, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+CERTCHECK Slab1 chunk 0: stack 21 forms of 5 coords; certificate (index, multiplier) [(1, 180), (7, 508580), (13, 1536), (17, 12955), (20, 525)]
+  original combination [0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [-6120, 45900, 0, 0, 0]; invalid; forms 1 and 2 identical: false
+  multiplier+1000 combination [35000, -256000, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-6480, 47520, 0, 0, 0] (INVALID)
+CERTCHECK WA chunk 2: stack 37 forms of 9 coords; certificate (index, multiplier) [(0, 1), (1, 877), (14, 414), (36, 207)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 0 -> 1): combination [50, -257, 0, 0, 0, 0, 0, 0, 0]; invalid; forms 0 and 1 identical: false
+  multiplier+1000 combination [-49000, 256000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 0 -> 1 combination [50, -257, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+CERTCHECK L100 chunk 0: stack 32 forms of 9 coords; certificate (index, multiplier) [(1, 90), (4, 62), (17, 45), (20, 45), (24, 31), (27, 31), (29, 1), (31, 8)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [0, 0, 0, 0, 0, 0, 0, 0, 0]; VALID; forms 1 and 2 identical: true
+  multiplier+1000 combination [1000, -1000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-90, 180, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+CERTCHECK Slab1 chunk 0: stack 21 forms of 5 coords; certificate (index, multiplier) [(1, 180), (7, 508580), (13, 1536), (17, 12955), (20, 525)]
+  original combination [0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [-6120, 45900, 0, 0, 0]; invalid; forms 1 and 2 identical: false
+  multiplier+1000 combination [35000, -256000, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-6480, 47520, 0, 0, 0] (INVALID)
+CERTCHECK WA chunk 2: stack 37 forms of 9 coords; certificate (index, multiplier) [(0, 1), (1, 877), (14, 414), (36, 207)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 0 -> 1): combination [50, -257, 0, 0, 0, 0, 0, 0, 0]; invalid; forms 0 and 1 identical: false
+  multiplier+1000 combination [-49000, 256000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 0 -> 1 combination [50, -257, 0, 0, 0, 0, 0, 0, 0] (INVALID)

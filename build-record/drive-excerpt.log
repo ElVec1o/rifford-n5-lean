@@ -1,0 +1,96 @@
+2026-12-09 11:28:28 driver start pid=71884
+2026-12-09 11:28:43 statement L100: 3 data modules, 1 assembly modules
+2026-12-09 11:30:00 DONE statement L100: 'RiffordN5.CertL100.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 11:30:01 attempt 1 failed: CertL100.Corrupt (secs=1 maxrss=659652608); see logs/n5full/mod/CertL100_Corrupt.out
+2026-12-09 11:31:03 attempt 2 failed: CertL100.Corrupt (secs=2 maxrss=659701760); see logs/n5full/mod/CertL100_Corrupt.out
+2026-12-09 11:32:03 FAIL CertL100.Corrupt
+2026-12-09 11:32:14 driver start pid=76535
+2026-12-09 11:32:15 statement L100: 3 data modules, 1 assembly modules
+2026-12-09 11:32:15 DONE statement L100: 'RiffordN5.CertL100.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CERTCHECK L100 chunk 0: stack 32 forms of 9 coords; certificate (index, multiplier) [(1, 90), (4, 62), (17, 45), (20, 45), (24, 31), (27, 31), (29, 1), (31, 8)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [0, 0, 0, 0, 0, 0, 0, 0, 0]; VALID; forms 1 and 2 identical: true
+  multiplier+1000 combination [1000, -1000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-90, 180, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+2026-12-09 11:32:16 CONTROL L100: corrupted certificates rejected
+2026-12-09 11:32:16 statement Slab1: 5 data modules, 1 assembly modules
+2026-12-09 11:32:59 DONE statement Slab1: 'RiffordN5.CertSlab1.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CERTCHECK Slab1 chunk 0: stack 21 forms of 5 coords; certificate (index, multiplier) [(1, 180), (7, 508580), (13, 1536), (17, 12955), (20, 525)]
+  original combination [0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [-6120, 45900, 0, 0, 0]; invalid; forms 1 and 2 identical: false
+  multiplier+1000 combination [35000, -256000, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-6480, 47520, 0, 0, 0] (INVALID)
+2026-12-09 11:33:00 CONTROL Slab1: corrupted certificates rejected
+2026-12-09 11:33:00 statement WA: 272 data modules, 7 assembly modules
+2026-12-09 13:02:50 DONE statement WA: 'RiffordN5.CertWA.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CERTCHECK WA chunk 2: stack 37 forms of 9 coords; certificate (index, multiplier) [(0, 1), (1, 877), (14, 414), (36, 207)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 0 -> 1): combination [50, -257, 0, 0, 0, 0, 0, 0, 0]; invalid; forms 0 and 1 identical: false
+  multiplier+1000 combination [-49000, 256000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 0 -> 1 combination [50, -257, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+2026-12-09 13:02:53 CONTROL WA: corrupted certificates rejected
+2026-12-09 13:02:53 statement Slab9: 238 data modules, 6 assembly modules
+2026-12-09 13:22:24 attempt 1 failed: CertSlab9.A1 (secs=109 maxrss=3758964736); see logs/n5full/mod/CertSlab9_A1.out
+2026-12-09 13:42:08 driver start pid=63028
+2026-12-09 13:42:08 statement L100: 3 data modules, 1 assembly modules
+2026-12-09 13:42:08 DONE statement L100: 'RiffordN5.CertL100.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CERTCHECK L100 chunk 0: stack 32 forms of 9 coords; certificate (index, multiplier) [(1, 90), (4, 62), (17, 45), (20, 45), (24, 31), (27, 31), (29, 1), (31, 8)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [0, 0, 0, 0, 0, 0, 0, 0, 0]; VALID; forms 1 and 2 identical: true
+  multiplier+1000 combination [1000, -1000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-90, 180, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+2026-12-09 13:42:09 CONTROL L100: corrupted certificates rejected
+2026-12-09 13:42:09 statement Slab1: 5 data modules, 1 assembly modules
+2026-12-09 13:42:09 DONE statement Slab1: 'RiffordN5.CertSlab1.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CERTCHECK Slab1 chunk 0: stack 21 forms of 5 coords; certificate (index, multiplier) [(1, 180), (7, 508580), (13, 1536), (17, 12955), (20, 525)]
+  original combination [0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 1 -> 2): combination [-6120, 45900, 0, 0, 0]; invalid; forms 1 and 2 identical: false
+  multiplier+1000 combination [35000, -256000, 0, 0, 0] (INVALID)
+  index 1 -> 0 combination [-6480, 47520, 0, 0, 0] (INVALID)
+2026-12-09 13:42:09 CONTROL Slab1: corrupted certificates rejected
+2026-12-09 13:42:09 statement WA: 272 data modules, 7 assembly modules
+2026-12-09 13:42:25 DONE statement WA: 'RiffordN5.CertWA.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CERTCHECK WA chunk 2: stack 37 forms of 9 coords; certificate (index, multiplier) [(0, 1), (1, 877), (14, 414), (36, 207)]
+  original combination [0, 0, 0, 0, 0, 0, 0, 0, 0] (all <= 0: VALID)
+  c+1 (index 0 -> 1): combination [50, -257, 0, 0, 0, 0, 0, 0, 0]; invalid; forms 0 and 1 identical: false
+  multiplier+1000 combination [-49000, 256000, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+  index 0 -> 1 combination [50, -257, 0, 0, 0, 0, 0, 0, 0] (INVALID)
+2026-12-09 13:42:25 CONTROL WA: corrupted certificates rejected
+2026-12-09 13:42:25 statement Slab9: 238 data modules, 6 assembly modules
+2026-12-09 14:19:24 DONE statement Slab9: 'RiffordN5.CertSlab9.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:19:24 statement L000: 1 data modules, 1 assembly modules
+2026-12-09 14:22:06 DONE statement L000: 'RiffordN5.CertL000.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:22:06 statement L110: 3 data modules, 1 assembly modules
+2026-12-09 14:25:08 DONE statement L110: 'RiffordN5.CertL110.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:25:08 statement L111: 3 data modules, 1 assembly modules
+2026-12-09 14:28:21 DONE statement L111: 'RiffordN5.CertL111.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:28:21 statement L112: 3 data modules, 1 assembly modules
+2026-12-09 14:31:25 DONE statement L112: 'RiffordN5.CertL112.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:31:25 statement L122: 2 data modules, 1 assembly modules
+2026-12-09 14:34:24 DONE statement L122: 'RiffordN5.CertL122.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:34:24 statement L010: 1 data modules, 1 assembly modules
+2026-12-09 14:36:48 DONE statement L010: 'RiffordN5.CertL010.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:36:48 statement L001: 1 data modules, 1 assembly modules
+2026-12-09 14:39:17 DONE statement L001: 'RiffordN5.CertL001.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:39:17 statement Slab0: 1 data modules, 1 assembly modules
+2026-12-09 14:41:44 DONE statement Slab0: 'RiffordN5.CertSlab0.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:41:44 statement Slab2: 17 data modules, 1 assembly modules
+2026-12-09 14:47:20 DONE statement Slab2: 'RiffordN5.CertSlab2.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:47:20 statement Slab3: 4 data modules, 1 assembly modules
+2026-12-09 14:50:21 DONE statement Slab3: 'RiffordN5.CertSlab3.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:50:21 statement Slab4: 22 data modules, 1 assembly modules
+2026-12-09 14:56:49 DONE statement Slab4: 'RiffordN5.CertSlab4.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 14:56:49 statement Slab5: 24 data modules, 1 assembly modules
+2026-12-09 15:03:47 DONE statement Slab5: 'RiffordN5.CertSlab5.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 15:03:47 statement Slab6: 28 data modules, 1 assembly modules
+2026-12-09 15:11:24 DONE statement Slab6: 'RiffordN5.CertSlab6.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 15:11:24 statement Slab8: 23 data modules, 1 assembly modules
+2026-12-09 15:18:13 DONE statement Slab8: 'RiffordN5.CertSlab8.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 15:18:13 statement Slab7: 142 data modules, 4 assembly modules
+2026-12-09 15:51:16 DONE statement Slab7: 'RiffordN5.CertSlab7.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 15:51:16 statement WE: 331 data modules, 9 assembly modules
+2026-12-09 17:44:07 DONE statement WE: 'RiffordN5.CertWE.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 17:44:07 statement Slab10: 1009 data modules, 26 assembly modules
+2026-12-09 20:59:14 DONE statement Slab10: 'RiffordN5.CertSlab10.stmt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09 21:02:34 FINAL: (per-theorem lines in axioms.txt)
+2026-12-09 21:02:34 driver finished
