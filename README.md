@@ -152,3 +152,12 @@ the value was already known from other sources was not exhaustively checked.
 An AI system (Claude, Anthropic) produced the Lean code, the certificate generator, the computations, the written
 arguments and the text; the questions and research directions came from the author. The submission and publication
 decisions are the author's.
+
+## Citation and licence
+
+CC-BY-4.0, author Vico Bonfioli. Any reuse of this repository or of part of it, including the Lean code and
+adaptations or ports of it, requires attribution in the form given in [`NOTICE.md`](NOTICE.md):
+
+> Vico Bonfioli, *Lean 4 verification of N_5 = 2 in Rifford's covering problem*, Zenodo, https://doi.org/10.5281/zenodo.25018589. Source: https://github.com/ElVec1o/rifford-n5-lean.
+
+Anyone who uses or reproves a result stated here is asked to cite it in the same form.
